@@ -45,6 +45,7 @@ class AqotecParams():
     NAME_ENDING_TABLE_ROW_META = "_b"
     NAME_TABLE_START = "table_start"
     NAME_STARTING_TABLE_UG07 = "UG07_"
+    NAME_STARTING_TABLE_UG08 = "UG08_"
     NAME_BASE_DATABASE = "aqotec_Daten"
     NAME_STARTING_TABLE_RM360 = "RM360_"
     NAME_BETWEEN_TABLE_BHKW = "BHKW"
@@ -127,6 +128,7 @@ class DbStruct():
     
     def __init__(self) -> None:
         self.ug07 = {}
+        self.ug08 = {}
         self.wmz = {}
         self.rm360 = {}
         self.bhkw = {}
@@ -138,6 +140,11 @@ class DbStruct():
         if database not in self.ug07:
             self.ug07[database] = []
         self.ug07[database].append(table)
+
+    def putUg08(self, database, table):
+        if database not in self.ug08:
+            self.ug08[database] = []
+        self.ug08[database].append(table)
 
     def putWmz(self, database, table):
         if database not in self.wmz:
@@ -257,6 +264,8 @@ class AqotecMetaV2(AqotecConnectorV2):
             if table[-2:]!=AqotecMetaV2.NAME_ENDING_TABLE_ROW_META:continue
             if AqotecMetaV2.NAME_STARTING_TABLE_UG07 in table:
                 self.struct.putUg07(database,table)
+            elif AqotecMetaV2.NAME_STARTING_TABLE_UG08 in table:
+                self.struct.putUg08(database,table)
             elif AqotecMetaV2.NAME_BETWEEN_NETWORK in table:
                 self.struct.putNetwork(database,table)
             elif AqotecMetaV2.NAME_STARTING_TABLE_WMZ in table:
