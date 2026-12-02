@@ -65,6 +65,7 @@ class AqotecParams():
     NAME_META_VALUES = "attributevalues"
     NAME_ASSET_ID = "_asset"
     NAME_ASSET_UG07 = "ug07"
+    NAME_ASSET_UG08 = "ug08"
     NAME_ASSET_RM360 = "rm360"
     NAME_ASSET_SZBZ = "subz"
     NAME_ASSET_NETWORK = "network"
@@ -282,6 +283,7 @@ class AqotecMetaV2(AqotecConnectorV2):
     def checkStationDatapoints(self):
         self._ceckRm360()        
         self._ceckUg07()
+        self._ceckUg08(())
         self._ceckStationWmz()        
         self._ceckNetwork()
         self._ceckSubWmz()
@@ -292,6 +294,9 @@ class AqotecMetaV2(AqotecConnectorV2):
 
     def _ceckUg07(self):
         self._ceckTable(self.struct.ug07, self.driver_db.ceckDriverUG07, AqotecMetaV2.NAME_ASSET_UG07, True)
+
+    def _ceckUg08(self):
+        self._ceckTable(self.struct.ug08, self.driver_db.ceckDriverUG08, AqotecMetaV2.NAME_ASSET_UG08, True)
 
     def _ceckRm360(self):
         self._ceckTable(self.struct.rm360, self.driver_db.ceckDriverRM360, AqotecMetaV2.NAME_ASSET_RM360, True)

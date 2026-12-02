@@ -13,6 +13,7 @@ class Par():
     NAME_DRIVER_CSV_UG12 = "driver_ug12_csv"
     NAME_DRIVER_CSV_ONLY_WZ_AS_HAST = "driver_only_wz_as_hast_csv"
     NAME_DRIVER_UG07 = "driver_ug07"
+    NAME_DRIVER_UG08 = "driver_ug08"
     NAME_DRIVER_RM360 = "driver_rm360"
     NAME_DRIVER_STATION_WMZ = "driver_wmz_station"
     NAME_DRIVER_ASSET_META = "driver_asset_meta"
@@ -89,6 +90,9 @@ class Driver(Par):
 
     def ceckDriverUG07(self, name_dp, dp):
         return(self._ceckDriver(Driver.NAME_DRIVER_UG07,name_dp,dp))
+
+    def ceckDriverUG08(self, name_dp, dp):
+        return(self._ceckDriver(Driver.NAME_DRIVER_UG08,name_dp,dp))
 
     def ceckDriverRM360(self, name_dp, dp):
         return(self._ceckDriver(Driver.NAME_DRIVER_RM360,name_dp,dp))      
