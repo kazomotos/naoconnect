@@ -283,7 +283,7 @@ class AqotecMetaV2(AqotecConnectorV2):
     def checkStationDatapoints(self):
         self._ceckRm360()        
         self._ceckUg07()
-        self._ceckUg08(())
+        self._ceckUg08()
         self._ceckStationWmz()        
         self._ceckNetwork()
         self._ceckSubWmz()
